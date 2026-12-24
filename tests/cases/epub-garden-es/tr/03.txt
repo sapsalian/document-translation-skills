@@ -1,0 +1,19 @@
+03-0001|Capítulo 2. Suelo y agua
+03-0002|Capítulo 2. Suelo y agua
+03-0003|La mayoría de los principiantes riegan demasiado a menudo, no demasiado poco. Hunde un dedo 2 cm en la tierra; si está seca, riega hasta que el agua salga por el fondo.
+03-0004|Diagrama: sembrar, regar a diario y luego cosechar
+03-0005|Figura 1. El ciclo del huerto se repite cada temporada.
+03-0006|Tabla 1. Riego por planta
+03-0007|Planta
+03-0008|Frecuencia
+03-0009|Litros por maceta
+03-0010|Albahaca
+03-0011|Cada 2 días
+03-0012|=
+03-0013|Tomate
+03-0014|A diario en julio
+03-0015|=
+03-0016|Romero
+03-0017|Una vez por semana
+03-0018|=
+03-0019|Si las hojas amarillean de abajo arriba, probablemente estás dando ⟦1⟧demasiada⟦/1⟧ agua, no muy poca. Consulta ⟦2⟧esta guía⟦/2⟧ para ver fotos.

@@ -1,0 +1,56 @@
+@page 1
+@top
+title[1-01]|seaborn: 통계 데이터 시각화
+author[1-02]|Michael L. Waskom<sup>1</sup>
+affil[1-03]|<sup>1</sup>뉴욕대학교 신경과학센터(Center for Neural Science)
+@side
+p[1-11]|**DOI:** 10.21105/joss.03021
+p[1-12..1-15]|**소프트웨어**<br>[리뷰](https://github.com/openjournals/joss-reviews/issues/3021)<br>[저장소](https://github.com/mwaskom/seaborn)<br>[아카이브](https://doi.org/10.5281/zenodo.4645478)
+p[1-16..1-18]|**편집자:** [Lorena Pantano](https://lpantano.github.io/)<br>**심사자:**<br>[@dangeles](https://github.com/dangeles)<br>[@Sara-ShiHo](https://github.com/Sara-ShiHo)
+p[1-19]|**제출:** 2021년 1월 29일<br>**게재:** 2021년 4월 6일
+p[1-20]|**라이선스**<br>논문 저자는 저작권을 보유하며, 크리에이티브 커먼즈 저작자표시 4.0 국제 라이선스([CC BY 4.0](http://creativecommons.org/licenses/by/4.0/))에 따라 저작물을 공개한다.
+@body
+h2[1-04]|요약
+p[1-05]|`seaborn`은 Python에서 통계 그래픽을 만들기 위한 라이브러리이다. `matplotlib`에 대한 고수준 인터페이스를 제공하며 `pandas` 데이터 구조와 긴밀하게 통합된다. `seaborn` 라이브러리의 함수들은 선언적이고 데이터셋 지향적인 API를 제공하여, 데이터에 관한 질문을 그에 답할 수 있는 그래픽으로 쉽게 옮길 수 있게 한다. 데이터셋과 만들 플롯의 명세가 주어지면, `seaborn`은 데이터 값을 색상, 크기, 스타일과 같은 시각적 속성에 자동으로 매핑하고, 내부적으로 통계 변환을 계산하며, 유용한 정보를 담은 축 레이블과 범례로 플롯을 꾸민다. 많은 `seaborn` 함수는 여러 패널로 구성된 그림을 생성하여, 데이터의 조건부 부분집합 사이 또는 데이터셋의 서로 다른 변수 쌍 사이의 비교를 이끌어 낼 수 있다. `seaborn`은 과학 프로젝트의 전체 수명 주기에 걸쳐 유용하도록 설계되었다. 최소한의 인자를 지정한 단 한 번의 함수 호출로 완전한 그래픽을 만들어 냄으로써, `seaborn`은 신속한 프로토타이핑과 탐색적 데이터 분석을 촉진한다. 또한 폭넓은 사용자 지정 옵션을 제공하고 기반이 되는 `matplotlib` 객체를 노출하므로, 완성도 높은 출판 품질의 그림을 만드는 데에도 사용할 수 있다.
+h2[1-06]|필요성
+p[1-07]|데이터 시각화는 과학 과정에서 없어서는 안 될 부분이다. 효과적인 시각화는 과학자가 자신의 데이터를 이해하는 동시에 자신의 통찰을 다른 이들에게 전달할 수 있게 해 준다(Tukey, 1977). 효율성과 유연성 사이에서 좋은 균형을 제공하는 그래프 명세 도구는 이러한 목표를 진전시킬 수 있다. 과학용 Python 생태계에서 `matplotlib`(Hunter, 2007) 프로젝트는 거의 20년 동안 지속적으로 개발되어 매우 확고히 자리 잡았다. 이 라이브러리는 매우 유연하여, 플롯에 있는 객체의 배치와 시각적 모양을 세밀하게 제어할 수 있다. GUI 애플리케이션을 통해 대화형으로 사용할 수 있고, 다양한 정적 형식으로 그래픽을 출력할 수 있다. 그러나 비교적 저수준인 API 때문에 일부 흔한 작업은 수행하기 번거로울 수 있다. 예를 들어 마커 크기가 수치형 변수를, 마커 모양이 범주형 변수를 나타내는 산점도를 만들려면, 크기 값을 그래픽 단위로 변환하고 범주 수준을 순회하면서 마커 유형마다 플로팅 함수를 따로 호출해야 한다.
+p[1-08]|`seaborn` 라이브러리는 출판 품질의 그래픽을 만드는 데 필요한 유연성과 안정성을 상당 부분 유지하면서, 신속한 데이터 탐색과 시각화 프로토타이핑을 가능하게 하는 `matplotlib` 인터페이스를 제공한다. 특정 분야에 한정되지 않으며, 표 형식으로 잘 표현되는 다양한 데이터셋을 시각화하는 데 사용할 수 있다.
+h2[1-09]|예제
+p[1-10,2-01]|다음 예제는 `seaborn`으로 그림을 만드는 방법을 보여 준다. 이 예제는 문서화와 재현 가능한 버그 보고서 작성을 위해 제공되는 내장 데이터셋 중 하나를 사용한다.
+@page 2
+p[2-01]|예제는 선언적 API, 의미론적 매핑, 서브플롯별 패싯 분할, 오차 막대를 포함한 집계, 시각적 테마 제어 등 개요 절에서 설명하는 여러 기능을 보여 준다.
+code[2-02,2-03]<<
+import seaborn as sns
+sns.set_theme(context="paper")
+fmri = sns.load_dataset("fmri")
+g = sns.relplot(
+    data=fmri, kind="line",
+    x="timepoint", y="signal",
+    hue="event", style="event", col="region",
+    height=3.5, aspect=.8,
+)
+g.savefig("paper_demo.pdf")
+>>
+fig[2-06]|f1|**그림 1.** 주요 기능 일부를 보여 주는 `seaborn` 그림의 예. 이 이미지는 seaborn v0.11.1로 생성했다.
+h2[2-07]|개요
+p[2-08,3-01]|사용자는 플롯 명세를 위한 공통 API를 공유하면서 사용자 지정을 위한 훨씬 더 구체적인 옵션을 많이 제공하는 플로팅 함수 모음을 통해 `seaborn`을 사용한다. 이 함수들은 산점도와 선 그래프 같은 기본 플롯 유형부터 히스토그램 구간화, 커널 밀도 추정, 회귀 모델 적합과 같은 다양한 변환과 추상화를 적용하는 함수까지 아우른다. `seaborn`의 함수는 “축 수준(axes-level)” 또는 “그림 수준(figure-level)”으로 분류된다. 축 수준 함수는 `matplotlib.pyplot` 네임스페이스에 있는 대부분의 플로팅 함수처럼 동작한다. 기본적으로는 “현재” 그림을 추적하는 상태 기계에 연결되어 그 그림에 레이어를 추가하지만, `matplotlib`의 “객체 지향” 인터페이스를 사용할 때와 비슷하게 matplotlib 축 객체를 받아 플롯을 그릴 위치를 제어할 수도 있다. 그림 수준 함수는 호출될 때 자체 그림을 생성하므로, 여러 개의 조건부 서브플롯을 만들어 데이터셋을 “패싯”으로 나눌 수 있으며, 기본적으로 범례를 플롯 공간 밖에 배치하는 등의 편의 기능도 더해 준다. 각 그림 수준 함수는 비슷한 목적을 수행하는 여러 축 수준 함수에 대응하며, 만들 플롯의 종류는 단일 매개변수로 선택한다.
+@page 3
+p[3-01]|예를 들어 `displot` 함수는 히스토그램, 커널 밀도 추정, 경험적 누적 분포 함수를 비롯해 분포를 나타내는 여러 가지 표현을 만들 수 있다. 그림 수준 함수는 그림의 레이아웃을 제어하는 `seaborn` 클래스를 사용하며, 이 클래스는 축 수준 함수와 matplotlib 사이를 중개한다. 이러한 클래스는 공개 API의 일부이며, 고급 응용을 위해 직접 사용할 수 있다.
+p[3-02]|`seaborn`의 핵심 기능 중 하나는 데이터셋의 변수를 그래프의 시각적 속성에 자동으로 “매핑”할 수 있다는 점이다. 이러한 변환은 데이터셋_에 대하여_(vis a vis) 속성에 의미를 부여하기 때문에 “의미론적” 매핑이라고 한다. `matplotlib`을 직접 사용할 때는 흔히 반복문과 여러 번의 함수 호출이 필요한 변환을 사용자가 일일이 지정하지 않아도 되므로, `seaborn`은 다차원 관계를 신속하게 탐색할 수 있게 해 준다. 효율성을 더 높이기 위해 매핑의 기본 매개변수에는 설계자의 뚜렷한 관점이 반영되어 있다. 예를 들어 플롯 요소의 색상을 매핑할 때, `seaborn`은 입력 데이터가 범주형인지 수치형인지에 따라 정성적 매핑과 정량적 매핑 중 무엇을 사용할지 추론한다. 이 동작은 각 플로팅 함수의 추가 매개변수를 설정하여 더 세부적으로 구성하거나 아예 재정의할 수 있다.
+p[3-03]|여러 `seaborn` 함수는 플롯을 그리기 전에 입력 데이터에 통계 변환도 적용하는데, 그 범위는 평균이나 중앙값 추정부터 일반 선형 모델 적합까지 다양하다. 데이터를 이런 방식으로 변환할 때, `seaborn`은 추정치의 불확실성에 관한 시각적 단서를 제공하기 위해 자동으로 오차 막대를 계산하여 표시한다. 많은 그래픽 라이브러리와 달리, `seaborn`은 기본적으로 표준 오차가 아니라 95% 신뢰 구간 오차 막대를 표시한다. 신뢰 구간은 부트스트랩 알고리즘으로 계산하므로 다양한 통계량에 일반화할 수 있고, 기본 수준에서는 사용자가 “눈으로 하는 추론(inference by eye)”을 수행할 수 있다(Cumming & Finch, 2005). 그동안 오차 막대 지정 방식은 비교적 제한적이었으나, 출시 예정인 버전(v0.12)에서는 비모수적 백분위수 구간과 표준 오차 또는 표준 편차 통계량의 배율 조정된 해석적 추정치를 표시할 수 있는 새로운 구성 체계를 도입할 것이다.
+p[3-04]|`seaborn`은 입력 데이터의 형식에 대해 유연한 것을 지향한다. 가장 편리한 사용 방식은 변수를 긴 형식(long-form) 또는 “타이디(tidy)”(Wickham, 2014) 형식으로 인코딩한 `pandas`(McKinney, 2010) 데이터프레임을 제공하는 것이다. 이 형식을 사용하면 데이터프레임의 열을 플롯의 역할에 명시적으로 할당할 수 있다. 예컨대 산점도의 x 위치와 y 위치를 크기 및 모양 의미와 함께 지정할 수 있다. 긴 형식 데이터에서는 원본 데이터셋을 전혀 수정하지 않고도 변수에 플롯의 여러 역할을 할당할 수 있으므로, 효율적인 탐색과 프로토타이핑이 가능하다. 그러나 대부분의 `seaborn` 함수는 “넓은 형식(wide-form)” 데이터도 받아 시각화할 수 있다. 이때 일반적으로 대응하는 `matplotlib` 함수가 2D 배열을 해석하는 방식과 비슷한 출력을 만들면서(예: 각 상자가 데이터프레임의 한 열을 나타내는 상자 그림), 인덱스와 열 이름을 활용해 그래프에 레이블을 붙인다. `pandas` 객체의 레이블 정보를 사용하면 추가 조정 없이도 해석할 수 있는 플롯을 만드는 데 도움이 되어 해석 오류의 가능성을 줄일 수 있다. 다만 `seaborn`은 `numpy`(Harris et al., 2020) 배열과 단순한 Python 컬렉션 타입을 비롯한 더 다양한 기본 형식의 데이터도 받아들인다.
+p[3-05]|`seaborn`은 사용자가 그래프의 시각적 모양을 바꾸기 위해 선택할 수 있는 여러 내장 테마도 제공한다. 테마는 `matplotlib`의 `rcParams` 시스템을 사용하므로, `seaborn`으로 만든 그림뿐 아니라 `matplotlib`으로 생성한 모든 그림에 적용된다. 테마는 그림의 스타일과 그림 요소의 배율(선 굵기, 글꼴 크기 등)을 각각 제어하는 서로 겹치지 않는 두 매개변수 집합으로 정의된다. 이렇게 분리되어 있으므로, 서면 보고서와 슬라이드 발표 등 서로 다른 맥락에 맞게 배율을 조정한 여러 버전의 그림을 쉽게 생성할 수 있다. 테마 시스템은 기본 색상 팔레트를 설정하는 데에도 사용할 수 있다. 색상은 데이터 시각화에서 특히 중요하고 모든 경우에 적합한 단일 기본값은 없으므로, 모든 플로팅 함수에서 특정 데이터셋과 플롯 유형에 잘 맞는 다른 범주형 팔레트나 연속 그라디언트 매핑을 쉽게 선택할 수 있다. seaborn 문서에는 사용자가 이 중요한 결정을 내리는 데 도움이 되도록 데이터 시각화에서의 색상 사용에 관한 튜토리얼이 포함되어 있다.
+p[3-06,4-01]|`seaborn`은 `matplotlib`을 완전히 캡슐화하거나 대체하는 것을 목표로 하지 않는다. 많은 유용한 그래프는 `seaborn` 인터페이스로 만들 수 있지만, 임의의 플롯 유형을 여러 개 조합한 복합 그림을 정의하는 것과 같은 고급 응용에서는 `matplotlib`도 함께 가져와 사용해야 한다.
+@page 4
+p[4-01]|`seaborn` 함수만 호출하는 경우에도, 기반이 되는 `matplotlib` 함수로 그대로 전달되는 매개변수를 지정하면 플롯의 모양을 더 깊이 사용자 지정할 수 있으며, 기본 축 범위, 눈금, 레이블은 축 수준 `seaborn` 함수가 반환하는 `matplotlib` 객체의 메서드를 호출하여 조정한다. 이러한 접근 방식은 `ggplot2`(Wickham, 2016)와 같은 다른 통계 그래프 시스템과 구별된다. `seaborn`은 `ggplot2`와 비슷한 기능을 일부 제공하고 경우에 따라 비슷한 용어도 사용하지만, 형식적인 그래픽 문법(Grammar of Graphics)을 구현하지 않으며 임의의 시각화를 만드는 데 사용할 수 없다. 오히려 그 목표는 이름이 붙은 함수와 뚜렷한 관점이 담긴 기본값으로 신속한 탐색과 프로토타이핑을 촉진하면서, 사용자가 `matplotlib`의 상당한 유연성을 활용해 분야에 더 특화된 그래픽을 만들고 출판용으로 그림을 다듬을 수 있게 하는 것이다. 이 접근 방식을 성공적으로 사용하여 재현 가능한 그림을 만든 예는 https://github.com/WagnerLabPapers/Waskom\_PNAS\_2017(Waskom & Wagner, 2017)에서 찾을 수 있다.
+h2[4-02]|감사의 글
+p[4-03]|M.L.W.는 미국 국립과학재단 IGERT 프로그램(0801700)과, Simons Society of Fellows의 주니어 펠로로서 Simons 재단(527794)의 지원을 받았다. 그 밖에도 많은 이들이 질문을 하고, 버그를 보고하고, 코드를 기여하여 `seaborn`을 개선하는 데 도움을 주었다. 이 커뮤니티에 감사드린다.
+h2[4-04]|참고문헌
+ref[4-05]|Cumming, G., & Finch, S. (2005). Inference by eye: confidence intervals and how to read pictures of data. _The American Psychologist_, _60_(2), 170–180. https://doi.org/10.1037/0003-066X.60.2.170
+ref[4-06]|Harris, C. R., Millman, K. J., Walt, S. J. van der, Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., Kerkwijk, M. H. van, Brett, M., Haldane, A., R’ıo, J. F. del, Wiebe, M., Peterson, P., … Oliphant, T. E. (2020). Array programming with NumPy. _Nature_, _585_(7825), 357–362. https://doi.org/10.1038/s41586-020-2649-2
+ref[4-07]|Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. _Computing in Science & Engineering_, _9_(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
+ref[4-08]|McKinney, W. (2010). Data structures for statistical computing in python. In S. van der Walt & J. Millman (Eds.), _Proceedings of the 9th Python in Science Conference_ (pp. 51–56). https://doi.org/10.25080/Majora-92bf1922-00a
+ref[4-09]|Tukey, J. W. (1977). _Exploratory data analysis_. Addison-Wesley. ISBN: 978-0201076165
+ref[4-10]|Waskom, M. L., & Wagner, A. D. (2017). Distributed representation of context by intrinsic subnetworks in prefrontal cortex. _Proceedings of the National Academy of Sciences_, 2030–2035. https://doi.org/10.1073/pnas.1615269114
+ref[4-11,4-12]|Wickham, H. (2014). Tidy data. _Journal of Statistical Software, Articles_, _59_(10), 1–23. https://doi.org/10.18637/jss.v059.i10
+ref[4-13,4-14]|Wickham, H. (2016). _ggplot2: Elegant graphics for data analysis_. Springer-Verlag. ISBN: 978-3-319-24277-4

@@ -1,0 +1,5 @@
+potting mix = sustrato
+drainage hole = agujero de drenaje, agujeros de drenaje
+container = maceta, macetas
+harvest = cosechar, cosecha
+watering can = regadera

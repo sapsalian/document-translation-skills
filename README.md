@@ -2,119 +2,115 @@
 
 **Translate the words. Keep the document.**
 
-Open-source Agent Skills for translating PDFs and EPUBs into the language you choose — without turning your carefully formatted document into a wall of plain text.
+Agent Skills that translate a whole PDF or EPUB into the language you choose and hand back a new PDF or EPUB — with its pages, columns, tables, figures, equations, links, footnotes and navigation still in place.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PDF + EPUB](https://img.shields.io/badge/formats-PDF%20%2B%20EPUB-0f766e)](#choose-a-skill)
-[![OpenAI skills](https://img.shields.io/badge/Agent%20Skills-ChatGPT%20%2B%20Codex-4b5563)](#quick-start)
+[![Formats](https://img.shields.io/badge/formats-PDF%20%2B%20EPUB-0f766e)](#the-two-skills)
+[![Hosts](https://img.shields.io/badge/Agent%20Skills-Claude%20%2B%20ChatGPT%20%2B%20Codex-4b5563)](#install)
 
-[한국어 안내](README.ko.md) · [Test results](tests/RESULTS.md) · [Report a problem](https://github.com/sapsalian/document-translation-skills/issues)
+[한국어](README.ko.md) · [Test results](tests/RESULTS.md) · [Report a problem](https://github.com/sapsalian/document-translation-skills/issues)
 
-## Why this exists
+![Original and translated pages side by side](docs/comparison.gif)
 
-Most translation workflows extract text and lose the very things that make a document useful: where a figure appears, how a table is organized, which footnote belongs to which sentence, or how a reader navigates chapters.
+[PDF comparison](docs/pdf-comparison.png) · [EPUB comparison](docs/epub-comparison.png)
 
-These skills teach an AI agent to translate the content in context, preserve structure where possible, and verify the finished file — instead of simply returning a text translation.
+## Why
 
-| | Ordinary text extraction | Document Translation Skills |
+Most translation tools pull the text out and give you back a wall of text. The figure is no longer next to the paragraph that explains it, the table is a list of numbers, the footnote has lost its sentence, and the e-book has no chapters.
+
+These skills let an AI agent translate in context *and* rebuild the document, then verify the result before handing it over.
+
+| | Usual text translation | These skills |
 |---|---|---|
 | Output | Plain text | A new PDF or EPUB |
-| Language | Often a predetermined target | Any requested target; asks if missing |
-| Layout | Usually discarded | Format-aware reconstruction or structural reuse |
-| Long documents | Easy to lose track | Explicit chunk ownership, checkpoints and merging |
-| Verification | Usually manual | Structural and text checks plus visual review |
+| Target language | Often fixed | Any language you name; asks if you didn't |
+| Layout | Lost | PDF re-typeset on the original page grid; EPUB markup and resources reused |
+| Long documents | Easy to lose track | Chunks with owned paragraph IDs, shared glossary, merge checks |
+| Verification | Manual | Missing paragraphs, numbers, citations, glossary, leftover source text, structure audit, epubcheck, visual review |
 
-**Release status:** source and ZIP upload is pending. Download and source links below will become available after the first release upload.
+## The two skills
 
-## Choose a skill
-
-| Skill | Best for | What it protects |
+| Skill | For | Keeps |
 |---|---|---|
-| [PDF Translation](skills/pdf-translate-preserving-format/SKILL.md) | Papers, manuals, reports, books, posters, scans | Page and reading structure, tables, equations, figures, links and searchable text where possible |
-| [EPUB Translation](skills/translate-epub-preserving-format/SKILL.md) | E-books, illustrated books, documentation | XHTML, CSS, assets, chapter order, links, footnotes and navigation |
+| [`pdf-translate`](skills/pdf-translate/SKILL.md) | Papers, reports, manuals, general documents, scans | Page size, columns, sidebars, headers/footers, tables (rebuilt as tables), figures (only their text replaced), LaTeX equations, links and citations, searchable text |
+| [`epub-translate`](skills/epub-translate/SKILL.md) | E-books and documentation | Every XHTML tag and attribute, CSS, fonts, images (text inside them replaced), links, footnotes, tables, spine, NCX and nav |
 
-Both skills support explicit locale and script choices, such as Brazilian Portuguese, Traditional Chinese, Arabic, Hindi, Japanese and Korean. Script-specific rendering and fonts matter; language support is a workflow goal, not a promise that every document renders perfectly.
+Both support any target language. Per-language settings (fonts, size, line spacing, line breaking, writing direction) live in `lang.py`. Right-to-left languages get right-to-left pages and books while equations, code, SVG and links stay left-to-right.
 
-## Quick start
+## Install
 
-### ChatGPT
+Download from [`dist/`](dist) (or the latest release).
 
-1. Download the ZIP for the skill you need:
-   - [PDF skill ZIP](dist/pdf-translate-preserving-format.zip?raw=true)
-   - [EPUB skill ZIP](dist/translate-epub-preserving-format.zip?raw=true)
-2. Import it in ChatGPT's Skills interface, where skill upload is available.
-3. Attach your document and ask for a translation.
+**Claude (claude.ai, desktop):** upload `pdf-translate.skill` / `epub-translate.skill` where your Claude app manages skills. Code execution must be enabled.
 
-Try these prompts:
+**Claude Code:** copy `skills/pdf-translate` and `skills/epub-translate` to `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
 
-> Translate this PDF into German. Preserve tables, equations, figures and the original layout where possible.
+**ChatGPT:** import `pdf-translate.zip` / `epub-translate.zip` in the Skills interface where available.
 
-> Translate this EPUB into Spanish. Keep its chapters, styling, illustrations and navigation.
+**Codex and other Agent Skills hosts:** put the skill folders, with `scripts/` and `assets/`, in a skill location your host supports. See [platforms/](platforms).
 
-> Translate this document while preserving its formatting.
+Then attach a document and ask:
 
-For the third prompt, the agent should ask which language you want **before** translating.
+> Translate this PDF into German.
 
-### Codex and other Agent Skills hosts
+> 이 EPUB 한국어로 번역해줘.
 
-Install the desired skill directory (including its scripts and assets) in a host-supported skill location. Read the [OpenAI setup notes](platforms/openai/README.md) for packaging and dependencies. A [combined plugin ZIP](dist/document-translation-skills-openai.zip?raw=true) is available for testing in compatible OpenAI plugin workflows; it is not yet listed in the public plugin directory.
+> Translate this document and keep its formatting. ← the agent asks which language first
 
-Claude-specific packaging is [planned](platforms/claude/README.md). The shared skill directories are designed to avoid duplicating the core workflow.
+### Requirements
+
+The scripts run in the agent's sandbox. They need Python 3.10+ and:
+
+- PDF: `pdfplumber`, `Pillow`, `playwright` with Chromium, Poppler (`pdftoppm`), fonts for the target language (e.g. Noto CJK, Noto Sans Arabic). Optional: `pymupdf` + `matplotlib` for the fallback typesetter.
+- EPUB: `lxml`, `Pillow`, fonts for text drawn into images. Optional: Java + epubcheck, `tesseract` to locate text in images.
+
+No translation API or account is used. The model you are talking to does the translating.
 
 ## How it works
 
-1. **Agree on the target** — language, locale, script and scope. Never assume the target language.
-2. **Inspect the source** — identify text, structure, images, equations, links and layout restrictions.
-3. **Translate in context** — split long documents into accountable units; use parallel workers when supported, a shared glossary, and checkpoints.
-4. **Rebuild carefully** — choose format-specific rendering or reuse original EPUB markup and resources.
-5. **Verify before delivery** — check completeness, text extraction, language, resources, links and representative or full-page renders. Report anything that cannot be retained.
+1. **Settle the target language** — from your request, or by asking. Never guessed.
+2. **Inspect** — every page or document, paragraph IDs, columns, figures, links, images; a glossary of recurring terms.
+3. **Translate** — paragraph by paragraph (PDF) or unit by unit with tag placeholders (EPUB); long documents in chunks with a shared glossary.
+4. **Rebuild** — PDF: HTML on the original page grid, typeset by Chromium with KaTeX math; EPUB: translated text put back into the original markup.
+5. **Verify** — automatic checks, then the agent renders and looks at the pages.
 
-The model translates. Bundled Python scripts assist with extraction, work planning, assembly and validation. These are **Agent Skills**, not a standalone translation API or a machine-translation engine. No separate translation API key is required by the scripts.
+The model translates; the bundled scripts extract, typeset, assemble and check.
 
-## Tested on real documents
+## Tested
 
-The first forward tests downloaded files from public sources and checked the actual generated files.
+`python3 tests/run_tests.py` rebuilds every case from the fixtures and requires zero errors.
 
-| Source | Translation | Result |
+| Case | Source → target | Result |
 |---|---|---|
-| CDC handwashing poster (PDF) | English → Japanese | 18/18 source text IDs accounted for; original page size and all 311 vector paths retained using a document-specific region overlay |
-| W3C dummy PDF | English → German | Searchable German text, 16/16 Unicode coverage |
-| W3C dummy PDF | English → Arabic | Searchable Arabic text, 12/12 Unicode coverage with the optional WeasyPrint backend |
-| *The Tale of Peter Rabbit* (EPUB) | English → Spanish | 36/36 story paragraphs translated, all 29 images and 3 CSS files unchanged; 41 pages opened/rendered in MuPDF |
+| JOSS paper, 4 pages, figure with labels | English → Korean | 0 errors |
+| JOSS paper, page 1 | English → Japanese | 0 errors |
+| JOSS paper, page 1 | English → Arabic (RTL) | 0 errors |
+| Sample book with cover, diagram, footnote, table, nav | English → Korean / Spanish / Arabic (RTL) | 0 errors, structure audit and epubcheck pass |
 
-See [the complete test notes](tests/RESULTS.md), including limitations and regression checks. The source books and translated documents are not bundled.
+Beyond the bundled cases, the skills were used on longer papers (22-page DeepSeek-R1, equation-heavy Normalizing Flows) and round-trip tested on three real EPUBs (Moby-Dick, Children's Literature, Accessible EPUB 3). Details and limits: [tests/RESULTS.md](tests/RESULTS.md).
 
-## What to expect
+## Limits
 
-**PDF:** PDF is a final-page format, not an editable layout source. Longer translations, complex forms, scanned documents, accessibility tags, exact typography or vector artwork may require a specialized strategy. Identical line breaks, pagination and form behavior are not guaranteed.
+- **PDF is a final-page format.** The skill re-typesets text on the original grid; it does not edit the PDF in place. Line breaks and sometimes page breaks differ, three-column or poster-like layouts need manual region work, form fields and accessibility tags are not carried over.
+- **EPUB pagination** depends on the reader and font size. DRM-protected books are refused.
+- **Checks catch structure, not meaning.** They find missing paragraphs, changed numbers and untranslated text, not mistranslations. Review important medical, legal, safety and financial translations yourself.
+- Script messages are currently in Korean; the skill instructions tell the agent what they mean.
 
-**EPUB:** Reusing the original archive structure preserves the reading experience more faithfully than converting from plain text. The dimensions and pagination of reflowable books still depend on your reader, font size and target language. DRM-protected content is not supported.
-
-**Quality:** Automated checks help catch structural defects and missing content. They do not prove semantic accuracy. Review important translations yourself, particularly medical, legal, safety and financial documents.
-
-## Build and contribute
-
-```bash
-git clone https://github.com/sapsalian/document-translation-skills.git
-cd document-translation-skills
-python3 scripts/package.py
-```
-
-The package script builds both individual skill ZIPs and an OpenAI plugin ZIP. EPUB checks use Python's standard library; PDF workflows may require PDF tools, fonts, browser rendering and other optional dependencies described in the skill.
+## Repository layout
 
 ```text
-skills/              Shared, format-specific workflows and helpers
-platforms/openai/    OpenAI packaging and installation notes
-platforms/claude/    Reserved for future Claude integration
-tests/               Real-document test results
-scripts/             Reproducible packaging
-dist/                Downloadable ZIP files
+skills/pdf-translate/     SKILL.md, references/, scripts/, assets/katex/, agents/openai.yaml
+skills/epub-translate/    SKILL.md, references/, scripts/, agents/openai.yaml
+platforms/                notes for Claude and OpenAI hosts, OpenAI plugin manifest
+tests/                    fixtures, translated cases, run_tests.py, RESULTS.md
+docs/                     comparison images
+scripts/package.py        builds dist/ (skill ZIPs, .skill copies, OpenAI plugin ZIP, SHA256SUMS)
 ```
 
-Contributions are welcome: new language tests, layout edge cases, reproducible bug reports, accessibility preservation and platform adapters. Please use public-domain, openly licensed or otherwise authorized sample documents and avoid uploading private files.
+## Contributing
 
-## License and privacy
+Bug reports with a small, shareable sample are the most useful thing. New language tests, layout edge cases and translations of the script messages are welcome. Please only use public-domain, openly licensed or your own documents. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[MIT](LICENSE) for original project code and instructions. Bundled KaTeX retains its [own MIT notice](skills/pdf-translate-preserving-format/assets/katex/LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) and [privacy notes](PRIVACY.md).
+## License
 
-If you find this project useful, consider starring the repository or sharing a test case. Every well-documented edge case makes document translation better for the next reader.
+[MIT](LICENSE) for the project's code and instructions. KaTeX keeps its [MIT license](skills/pdf-translate/assets/katex/LICENSE); test fixtures keep theirs — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Privacy: [PRIVACY.md](PRIVACY.md).

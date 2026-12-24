@@ -1,0 +1,13 @@
+interface:
+  display_name: EPUB Translation (Keep Formatting)
+  short_description: Translate EPUB files into any language while keeping their format
+  default_prompt: Use $epub-translate to translate this EPUB into the language I ask for, keeping its format. Ask me for the target language if I have not named one.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

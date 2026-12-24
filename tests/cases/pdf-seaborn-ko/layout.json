@@ -1,0 +1,110 @@
+{
+ "title": "seaborn: 통계 데이터 시각화",
+ "columns": 1,
+ "margin": [
+  100,
+  42,
+  68,
+  167
+ ],
+ "paragraph": "space",
+ "side": {
+  "x": 28,
+  "y": 196,
+  "width": 128
+ },
+ "repeat": [
+  "logo"
+ ],
+ "page_number": "right",
+ "footer": "Waskom, M. L., (2021). seaborn: statistical data visualization. _Journal of Open Source Software_, 6(60), 3021. https://doi.org/10.21105/joss.03021",
+ "figures": {
+  "logo": {
+   "page": 1,
+   "box": [
+    18,
+    10,
+    176,
+    74
+   ]
+  },
+  "f1": {
+   "page": 2,
+   "box": [
+    166,
+    296,
+    560,
+    508
+   ],
+   "labels": [
+    {
+     "box": [
+      248,
+      299.3,
+      309,
+      309.3
+     ],
+     "text": "영역 = parietal",
+     "size": 8,
+     "style": "sans"
+    },
+    {
+     "box": [
+      405,
+      299.3,
+      462,
+      309.3
+     ],
+     "text": "영역 = frontal",
+     "size": 8,
+     "style": "sans"
+    },
+    {
+     "box": [
+      261,
+      496.8,
+      296,
+      506.6
+     ],
+     "text": "시점",
+     "size": 8,
+     "style": "sans"
+    },
+    {
+     "box": [
+      416,
+      496.8,
+      451,
+      506.6
+     ],
+     "text": "시점",
+     "size": 8,
+     "style": "sans"
+    },
+    {
+     "box": [
+      172.5,
+      384,
+      182,
+      407
+     ],
+     "text": "신호",
+     "size": 8,
+     "style": "sans vertical"
+    },
+    {
+     "box": [
+      518,
+      387.5,
+      540,
+      397.4
+     ],
+     "text": "이벤트",
+     "size": 8,
+     "style": "sans"
+    }
+   ]
+  }
+ },
+ "lang": "ko"
+}

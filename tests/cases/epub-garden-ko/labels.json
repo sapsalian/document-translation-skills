@@ -1,0 +1,13 @@
+{
+ "OEBPS/images/cycle.png": [
+  {"box": [128, 52, 776, 92], "text": "그림 1. 텃밭 가꾸기 3단계 주기", "size": 30, "bold": true, "color": "#222222"},
+  {"box": [74, 190, 266, 230], "text": "씨 뿌리기", "size": 30, "bold": true, "color": "#24361b"},
+  {"box": [348, 190, 552, 232], "text": "매일 물 주기", "size": 30, "bold": true, "color": "#24361b"},
+  {"box": [660, 190, 802, 228], "text": "수확", "size": 30, "bold": true, "color": "#24361b"},
+  {"box": [392, 316, 508, 346], "text": "1–3일째", "size": 24, "color": "#555555"},
+  {"box": [320, 356, 580, 390], "text": "계절마다 되풀이", "size": 24, "color": "#555555"}],
+ "OEBPS/images/cover.jpg": [
+  {"box": [34, 300, 566, 356], "text": "작은 텃밭", "size": 54, "bold": true, "color": "#f4f1ea"},
+  {"box": [140, 392, 460, 428], "text": "초보자를 위한 안내서", "size": 32, "color": "#cfe3c0"},
+  {"box": [222, 782, 380, 816], "text": "박미나", "size": 30, "color": "#f4f1ea"}]
+}

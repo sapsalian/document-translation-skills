@@ -1,0 +1,5 @@
+potting mix = 상토
+drainage hole = 배수 구멍
+container = 화분, 용기
+harvest = 수확
+watering can = 물뿌리개

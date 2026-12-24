@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "document-translation-skills",
+  "version": "0.1.0",
+  "description": "Translate whole PDF and EPUB documents into any language and get back a PDF or EPUB that keeps the original layout, tables, figures, links and navigation.",
+  "author": {
+    "name": "sapsalian",
+    "url": "https://github.com/sapsalian"
+  },
+  "homepage": "https://github.com/sapsalian/document-translation-skills",
+  "repository": "https://github.com/sapsalian/document-translation-skills",
+  "license": "MIT",
+  "keywords": [
+    "translation",
+    "pdf",
+    "epub",
+    "localization",
+    "documents"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Document Translator",
+        "shortDescription": "Translate PDFs and EPUBs into any language, keeping the document.",
+        "longDescription": "Translate documents into a chosen language using PDF layout-aware reconstruction or EPUB structure and resource reuse. Ask for the target language if missing. Check completeness, text, resources and rendering, and disclose limitations.",
+        "developerName": "sapsalian",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/sapsalian/document-translation-skills",
+        "supportURL": "https://github.com/sapsalian/document-translation-skills/issues",
+        "privacyPolicyURL": "https://github.com/sapsalian/document-translation-skills/blob/main/PRIVACY.md",
+        "defaultPrompt": [
+          "Translate this PDF into German and keep its layout.",
+          "Translate this EPUB into Spanish, keeping chapters, styling and images.",
+          "Translate my document and keep its formatting. Ask me for the language."
+        ],
+        "brandColor": "#0F766E"
+      }
+    }
+  }
+}

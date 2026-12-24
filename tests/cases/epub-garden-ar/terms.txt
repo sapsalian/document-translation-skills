@@ -1,0 +1,4 @@
+potting mix = تربة أصص
+drainage hole = فتحة تصريف, فتحات تصريف
+container = أصيص, أصص
+watering can = مرشّة ماء

@@ -1,0 +1,33 @@
+{
+ "title": "seaborn: تصوير البيانات الإحصائية",
+ "columns": 1,
+ "margin": [
+  100,
+  167,
+  68,
+  42
+ ],
+ "paragraph": "space",
+ "side": {
+  "x": 448,
+  "y": 196,
+  "width": 128
+ },
+ "repeat": [
+  "logo"
+ ],
+ "page_number": "right",
+ "footer": "Waskom, M. L., (2021). seaborn: statistical data visualization. _Journal of Open Source Software_, 6(60), 3021. https://doi.org/10.21105/joss.03021",
+ "figures": {
+  "logo": {
+   "page": 1,
+   "box": [
+    18,
+    10,
+    176,
+    74
+   ]
+  }
+ },
+ "lang": "ar"
+}

@@ -1,0 +1,110 @@
+{
+ "OEBPS/images/cycle.png": [
+  {
+   "box": [
+    128,
+    52,
+    776,
+    92
+   ],
+   "text": "Figura 1. Ciclo del huerto en tres pasos",
+   "size": 30,
+   "bold": true,
+   "color": "#222222"
+  },
+  {
+   "box": [
+    74,
+    190,
+    266,
+    230
+   ],
+   "text": "Sembrar",
+   "size": 30,
+   "bold": true,
+   "color": "#24361b"
+  },
+  {
+   "box": [
+    348,
+    190,
+    552,
+    232
+   ],
+   "text": "Regar a diario",
+   "size": 30,
+   "bold": true,
+   "color": "#24361b"
+  },
+  {
+   "box": [
+    660,
+    190,
+    802,
+    228
+   ],
+   "text": "Cosechar",
+   "size": 30,
+   "bold": true,
+   "color": "#24361b"
+  },
+  {
+   "box": [
+    392,
+    316,
+    508,
+    346
+   ],
+   "text": "Días 1–3",
+   "size": 24,
+   "color": "#555555"
+  },
+  {
+   "box": [
+    320,
+    356,
+    580,
+    390
+   ],
+   "text": "Se repite cada temporada",
+   "size": 24,
+   "color": "#555555"
+  }
+ ],
+ "OEBPS/images/cover.jpg": [
+  {
+   "box": [
+    34,
+    300,
+    566,
+    356
+   ],
+   "text": "El pequeño huerto",
+   "size": 54,
+   "bold": true,
+   "color": "#f4f1ea"
+  },
+  {
+   "box": [
+    140,
+    392,
+    460,
+    428
+   ],
+   "text": "Guía para principiantes",
+   "size": 32,
+   "color": "#cfe3c0"
+  },
+  {
+   "box": [
+    222,
+    782,
+    380,
+    816
+   ],
+   "text": "Mina Park",
+   "size": 30,
+   "color": "#f4f1ea"
+  }
+ ]
+}
