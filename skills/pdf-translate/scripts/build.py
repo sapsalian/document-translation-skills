@@ -14,8 +14,10 @@ from lang import profile, css_stack, font_check
 ap = argparse.ArgumentParser()
 ap.add_argument("pdf"); ap.add_argument("work", type=Path); ap.add_argument("-o", "--out", required=True)
 ap.add_argument("--fallback", action="store_true", help="Chromium 대신 PyMuPDF 대체 조판(브라우저를 쓸 수 없을 때)")
+ap.add_argument("--allow-unsandboxed", action="store_true", help="Chromium 샌드박스를 끈다. 호스트가 이미 격리한 일회용 환경에서 사용자가 동의했을 때만")
 ap.add_argument("--lang", help="번역 언어 코드(ko, ja, en, es, ar …). layout.json의 lang보다 우선")
 a = ap.parse_args()
+if Path(a.out).resolve() == Path(a.pdf).resolve(): sys.exit("결과 파일이 원본과 같은 경로입니다. 원본을 덮어쓰지 않도록 -o에 다른 이름을 적으세요.")
 W = a.work.resolve()
 cfg = {"title": "", "columns": "auto", "margin": [48, 49, 62, 49], "gutter": 12, "font_size": "auto", "font_shrink": 0.4,
        "lh_max": 1.66, "lh_min": 1.46, "paragraph": "indent", "headings": "center", "stamp": "", "first_page_number": 1, "page_number": "bottom",
@@ -208,7 +210,9 @@ def page(p, no, first, idx):
 n0 = cfg["first_page_number"]
 body = J(page(p, n0 + i, i == 0, i+1) for i, p in enumerate(slots))
 blank = page({}, "@NO@", False, len(slots))
-(W / "_out.html").write_text(f'<!DOCTYPE html><html lang="{cfg["lang"]}" dir="{LANG["dir"]}"><meta charset=utf-8><title>{esc(cfg["title"])}</title><link rel=stylesheet href="{KATEX}/katex.min.css"><script src="{KATEX}/katex.min.js"></script><style>{css}</style>{body}<template id=blank>{blank}</template></html>', encoding="utf-8")
+# Only local files load, and scripts inside the document never run. The route below does not see WebSockets; this policy does.
+CSP = "default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; img-src file: data:; font-src file: data:"
+(W / "_out.html").write_text(f'<!DOCTYPE html><html lang="{cfg["lang"]}" dir="{LANG["dir"]}"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="{CSP}"><title>{esc(cfg["title"])}</title><link rel=stylesheet href="{KATEX}/katex.min.css"><script src="{KATEX}/katex.min.js"></script><style>{css}</style>{body}<template id=blank>{blank}</template></html>', encoding="utf-8")
 
 MATH = """()=>{const bad=[],roots=[document,...[...document.querySelectorAll('template')].map(t=>t.content)];
 for(const r of roots)for(const e of r.querySelectorAll('.tex')){const t=e.textContent;
@@ -283,7 +287,7 @@ return{res:res.map(r=>({fs:r.fs,lh:r.lh,slack:r.slack,carry:r.carry||0,remaining
 def fallback(reason):
     if LANG["dir"] == "rtl" or cfg["lang"].split("-")[0] in ("hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa", "ne", "si", "th", "lo", "km", "my"):
         sys.exit(f"대체 조판({reason})은 {cfg['lang']} 글자의 이어 쓰기·오른쪽에서 왼쪽 배치를 처리하지 못해 쓸 수 없습니다. "
-                 "Chromium을 설치하거나(python3 -m playwright install chromium) 브라우저가 있는 환경에서 조판하세요.")
+                 "브라우저가 있는 환경에서 조판하거나, 사용자에게 설치 동의를 받으세요(python3 -m playwright install chromium).")
     from build_fallback import build_fallback
     build_fallback(W, a.out, cfg, slots, page_config, inline, a.pdf, reason)
     sys.exit(0)
@@ -294,16 +298,18 @@ if sync_playwright is None:
     fallback("Playwright 미설치")
 with sync_playwright() as p:
     # Prefer an actual browser and try Playwright-managed Chromium if the system wrapper fails.
-    b = None
+    # Playwright turns the Chromium sandbox off unless asked, so ask for it.
+    b = None; blocked = False
     for exe in dict.fromkeys([shutil.which("google-chrome"), shutil.which("chromium"), None]):
         try:
-            b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"])
+            b = p.chromium.launch(executable_path=exe, chromium_sandbox=not a.allow_unsandboxed)
             break
-        except Exception:
-            continue
+        except Exception as e:
+            blocked = blocked or not a.allow_unsandboxed and "sandbox" in str(e).lower()
     if b is None:
-        fallback("Chromium 실행 파일 없음 또는 시작 실패")
-    g = b.new_page(); g.route("**/*", lambda route: route.abort() if route.request.url.startswith(("http://", "https://")) else route.continue_()); g.goto((W / "_out.html").as_uri()); g.emulate_media(media="print")
+        fallback("이 환경에서는 Chromium 샌드박스를 켤 수 없음. 호스트가 이미 격리한 일회용 환경이고 사용자가 동의하면 --allow-unsandboxed로 다시 실행" if blocked
+                 else "Chromium 실행 파일 없음 또는 시작 실패")
+    g = b.new_page(); g.route("**/*", lambda route: route.continue_() if route.request.url.startswith(("file:", "data:", "blob:")) else route.abort()); g.goto((W / "_out.html").as_uri()); g.emulate_media(media="print")
     if bad := g.evaluate(MATH): sys.exit("수식을 읽을 수 없습니다:\n" + "\n".join(bad))
     # 글꼴이 늦게 붙으면 단 나누기가 어긋나므로 모두 읽은 뒤 배치한다
     g.evaluate("async()=>{await Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)));await document.fonts.ready}")

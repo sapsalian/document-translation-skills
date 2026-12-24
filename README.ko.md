@@ -60,6 +60,8 @@ PDF나 EPUB 전체를 원하는 언어로 번역해, 쪽 구성·단·표·그�
 - PDF: `pdfplumber`, `Pillow`, Chromium을 포함한 `playwright`, Poppler(`pdftoppm`), 번역 언어 글꼴(Noto CJK, Noto Sans Arabic 등). 선택: 대체 조판용 `pymupdf`, `matplotlib`.
 - EPUB: `lxml`, `Pillow`, 그림에 글자를 얹을 글꼴. 선택: Java와 epubcheck, 그림 속 글자 위치를 찾는 `tesseract`.
 
+스킬 폴더에서 `python3 scripts/preflight.py --lang 언어코드`를 실행하면 부족한 것을 알려 줍니다. 아무것도 설치하지 않습니다. Chromium은 샌드박스를 켠 채로 돌아갑니다. 샌드박스를 켤 수 없는 환경(컨테이너에서 root로 실행할 때 등)에서는 `--allow-unsandboxed`를 허락하지 않는 한 대체 조판을 씁니다.
+
 번역 API나 계정은 쓰지 않습니다. 대화하는 모델이 직접 번역합니다.
 
 ## 어떻게 동작하나

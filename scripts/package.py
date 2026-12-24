@@ -18,8 +18,9 @@ def skill_files(name):
 def write(name, entries):
     out = DIST / name
     with ZipFile(out, "w", compression=ZIP_DEFLATED, compresslevel=9) as z:
-        for p, rel in sorted(entries, key=lambda x: str(x[1])):
-            info = ZipInfo(str(rel).replace("\\", "/"), (2026, 1, 1, 0, 0, 0))
+        for p, rel in sorted(entries, key=lambda x: x[1].as_posix()):
+            info = ZipInfo(rel.as_posix(), (2026, 1, 1, 0, 0, 0))
+            info.create_system = 3   # same entry metadata on Windows and Linux
             info.external_attr = 0o100644 << 16
             info.compress_type = ZIP_DEFLATED
             z.writestr(info, p.read_bytes(), compresslevel=9)
@@ -32,7 +33,8 @@ def main():
     checks = []
     plugin = [(ROOT / "platforms/openai/plugin.json", Path("plugin.json")),
               (ROOT / "LICENSE", Path("LICENSE")),
-              (ROOT / "THIRD_PARTY_NOTICES.md", Path("THIRD_PARTY_NOTICES.md"))]
+              (ROOT / "THIRD_PARTY_NOTICES.md", Path("THIRD_PARTY_NOTICES.md")),
+              (ROOT / "platforms/openai/assets/icon.svg", Path("assets/icon.svg"))]
     for name in SKILLS:
         entries = skill_files(name)
         # License is distributed alongside original skill scripts.
@@ -40,9 +42,10 @@ def main():
         single.append((ROOT / "LICENSE", Path(name) / "LICENSE"))
         checks.append(write(name + ".zip", single))
         (DIST / (name + ".skill")).write_bytes((DIST / (name + ".zip")).read_bytes())   # Claude upload name
+        checks.append(checks[-1].replace(name + ".zip", name + ".skill"))
         plugin.extend((p, Path("skills") / name / rel) for p, rel in entries)
     checks.append(write("document-translation-skills-openai.zip", plugin))
-    (DIST / "SHA256SUMS").write_text("\n".join(checks) + "\n", encoding="utf-8")
+    (DIST / "SHA256SUMS").write_bytes(("\n".join(checks) + "\n").encode("utf-8"))   # LF everywhere, or sha256sum -c fails
     print("\n".join(checks))
 
 if __name__ == "__main__":

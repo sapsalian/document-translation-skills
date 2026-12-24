@@ -1,0 +1,9 @@
+# The packages are built from the working tree, so it must hold the same bytes on every system.
+* text=auto eol=lf
+*.epub binary
+*.gif binary
+*.pdf binary
+*.png binary
+*.skill binary
+*.woff2 binary
+*.zip binary

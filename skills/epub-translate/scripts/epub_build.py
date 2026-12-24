@@ -23,6 +23,7 @@ if __name__ == "__main__":
     ap.add_argument("--lang", required=True, help="번역 언어 코드(ko, ja, zh-CN, en, es, ar …)")
     ap.add_argument("--keep-all", action="store_true", help="한국어가 낱말 중간에서 줄바꿈되지 않게 모든 CSS 끝에 규칙 한 줄을 더한다(사용자가 원할 때만)")
     a = ap.parse_args(); W = a.work
+    if Path(a.out).resolve() == Path(a.epub).resolve(): sys.exit("결과 파일이 원본과 같은 경로입니다. 원본을 덮어쓰지 않도록 -o에 다른 이름을 적으세요.")
     sys.path.insert(0, str(Path(__file__).parent)); from lang import profile
     LANG = profile(a.lang)
     if a.keep_all and LANG["break"] != "keep-all": print(f"주의: --keep-all은 한국어용입니다. {a.lang}에는 효과가 없거나 줄바꿈을 해칠 수 있습니다")

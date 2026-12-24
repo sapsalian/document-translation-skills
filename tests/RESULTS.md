@@ -15,6 +15,12 @@
 
 "Review items" (`[확인]`) are differences a person should look at; the ones above were checked and are correct translations.
 
+### 0.1.1
+
+Re-run on 2026-12-25 (Ubuntu 22.04, Python 3.12, Chromium 161 with its sandbox on, Noto CJK fonts, DejaVu for Arabic, epubcheck 5.1.0): the table above is unchanged, and the PDF pages look the same as those built by 0.1.0. `python3 tests/test_safety.py` covers listing limits, package contents, archive limits, source protection, the network block and the fallback typesetter.
+
+As root in a container-like environment, Chromium cannot start its sandbox. The PDF skill then used the fallback typesetter for Korean, stopped for Arabic, and typeset Arabic normally with `--allow-unsandboxed`.
+
 ## Other documents used during development
 
 Not bundled (licensing or size), so not part of the automatic run.

@@ -11,6 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent)); from lang import profile, font_check
+from epub_core import safe_names
 FONTS = {}
 def font(bold, size):
     """번역 언어의 민글꼴. fc-match가 그 언어 글자를 가진 글꼴을 고른다."""
@@ -38,7 +39,7 @@ def bg_of(im, box):
 ap = argparse.ArgumentParser(); ap.add_argument("epub"); ap.add_argument("work", type=Path)
 ap.add_argument("--words", metavar="그림경로", help="그림을 꺼내 글자 위치를 찾는다")
 ap.add_argument("--lang", help="번역 언어 코드(그림에 글자를 얹을 때 필요)")
-a = ap.parse_args(); z = zipfile.ZipFile(a.epub)
+a = ap.parse_args(); z = zipfile.ZipFile(a.epub); safe_names(z)
 if a.words:
     out = a.work / "images-src" / a.words; out.parent.mkdir(parents=True, exist_ok=True); out.write_bytes(z.read(a.words))
     im = Image.open(out); print(f"{out} {im.width}x{im.height}px (이 파일을 Read로 열어 눈으로 본다)")

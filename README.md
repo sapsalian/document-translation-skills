@@ -64,6 +64,8 @@ The scripts run in the agent's sandbox. They need Python 3.10+ and:
 - PDF: `pdfplumber`, `Pillow`, `playwright` with Chromium, Poppler (`pdftoppm`), fonts for the target language (e.g. Noto CJK, Noto Sans Arabic). Optional: `pymupdf` + `matplotlib` for the fallback typesetter.
 - EPUB: `lxml`, `Pillow`, fonts for text drawn into images. Optional: Java + epubcheck, `tesseract` to locate text in images.
 
+`python3 scripts/preflight.py --lang LANG` inside a skill folder reports what is missing without installing anything. Chromium runs with its sandbox on; where the environment cannot provide one (often when running as root in a container), the PDF skill uses the fallback typesetter unless you allow `--allow-unsandboxed`.
+
 No translation API or account is used. The model you are talking to does the translating.
 
 ## How it works

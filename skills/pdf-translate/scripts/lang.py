@@ -35,7 +35,7 @@ def font_check(lang):
     b = base(lang); code = {"zh": "zh-cn" if CJK.get(lang, "SC") == "SC" else "zh-tw"}.get(b, b)
     out = subprocess.run(["fc-list", f":lang={code}", "family"], capture_output=True, text=True).stdout.strip()
     if not out:
-        return (f"'{lang}' 글자를 그릴 글꼴이 이 컴퓨터에 없습니다. Noto 글꼴(https://github.com/notofonts)을 받아 ~/.fonts에 넣고 "
+        return (f"'{lang}' 글자를 그릴 글꼴이 이 컴퓨터에 없습니다. 사용자에게 동의를 받아 Noto 글꼴(https://github.com/notofonts)을 ~/.fonts에 넣고 "
                 f"fc-cache -f를 실행하세요. 그대로 두면 글자가 네모로 나옵니다.")
     return None
 

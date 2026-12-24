@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "document-translation-skills",
-  "version": "0.1.0",
-  "description": "Translate whole PDF and EPUB documents into any language and get back a PDF or EPUB that keeps the original layout, tables, figures, links and navigation.",
+  "version": "0.1.1",
+  "description": "Translate PDFs and EPUBs into a selected language, with layout-aware reconstruction and structural checks.",
   "author": {
     "name": "sapsalian",
     "url": "https://github.com/sapsalian"
@@ -21,8 +21,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Document Translator",
-        "shortDescription": "Translate PDFs and EPUBs into any language, keeping the document.",
-        "longDescription": "Translate documents into a chosen language using PDF layout-aware reconstruction or EPUB structure and resource reuse. Ask for the target language if missing. Check completeness, text, resources and rendering, and disclose limitations.",
+        "shortDescription": "Translate PDFs and EPUBs",
+        "longDescription": "Translate authorized PDF and EPUB files into a selected language. Ask for the target language when it is missing. Reuse EPUB structure or reconstruct PDF layout where possible, and review completeness, links, and rendering. Requires file-processing tools and target-language fonts; complex scans, forms, and unsupported rendering environments may need a different workflow. Does not promise identical pagination or formatting.",
         "developerName": "sapsalian",
         "category": "Productivity",
         "websiteURL": "https://github.com/sapsalian/document-translation-skills",
@@ -33,7 +33,14 @@
           "Translate this EPUB into Spanish, keeping chapters, styling and images.",
           "Translate my document and keep its formatting. Ask me for the language."
         ],
-        "brandColor": "#0F766E"
+        "brandColor": "#0F766E",
+        "capabilities": [
+          "PDF document translation",
+          "EPUB document translation",
+          "Format-aware reconstruction and checks"
+        ],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
       }
     }
   }

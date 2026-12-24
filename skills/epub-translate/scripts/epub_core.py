@@ -11,6 +11,9 @@ ATTRS = ("alt", "title", "aria-label", "aria-description")    # 사람이 읽는
 DOC_EXT = (".xhtml", ".html", ".htm")
 ENC_OK = {"http://www.idpf.org/2008/embedding", "http://ns.adobe.com/pdf/enc#RC"}   # 글꼴 난독화는 DRM이 아님
 
+MAX_FILES, MAX_FILE, MAX_TOTAL = 20_000, 512 * 2**20, 2 * 2**30   # 압축 폭탄 방지: 파일 수, 파일 하나, 전체의 푼 크기(바이트)
+MAX_XML = 64 * 2**20                                             # 읽어 들일 XML 문서 하나의 크기
+
 def local(tag): return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
 
 def safe_names(z):
@@ -20,19 +23,25 @@ def safe_names(z):
         if n.startswith("/") or "\\" in n or p.startswith("..") or re.match(r"^[A-Za-z]:", n):
             sys.exit(f"위험한 경로가 들어 있어 중단합니다: {n}")
     if len(names) != len(set(names)): sys.exit("같은 이름의 파일이 두 번 들어 있습니다")
+    infos = z.infolist(); total = sum(i.file_size for i in infos)
+    if len(infos) > MAX_FILES: sys.exit(f"파일이 너무 많아 중단합니다: {len(infos)}개 (한도 {MAX_FILES}개)")
+    for i in infos:
+        if i.file_size > MAX_FILE: sys.exit(f"압축을 풀면 너무 큰 파일이 있어 중단합니다: {i.filename} ({i.file_size / 2**20:.0f}MB, 한도 {MAX_FILE / 2**20:.0f}MB)")
+    if total > MAX_TOTAL: sys.exit(f"압축을 풀면 너무 커서 중단합니다: {total / 2**20:.0f}MB (한도 {MAX_TOTAL / 2**20:.0f}MB)")
     return names
 
 def drm_check(z):
     if "META-INF/encryption.xml" not in z.namelist(): return []
-    root = etree.fromstring(z.read("META-INF/encryption.xml"))
+    root = parse(z.read("META-INF/encryption.xml"), "encryption.xml")
     algs = {e.get("Algorithm") for e in root.iter() if local(e.tag) == "EncryptionMethod"}
     if algs - ENC_OK:
         sys.exit("DRM(암호화)이 걸린 EPUB이라 번역할 수 없습니다. 암호화를 풀거나 우회하지 않습니다.")
     return sorted(algs)
 
-PARSER = etree.XMLParser(resolve_entities=False, no_network=True, remove_blank_text=False, recover=False, huge_tree=True)
+PARSER = etree.XMLParser(resolve_entities=False, no_network=True, remove_blank_text=False, recover=False, huge_tree=False)
 
 def parse(data, name):
+    if len(data) > MAX_XML: sys.exit(f"{name}이 너무 커서 읽지 않습니다: {len(data) / 2**20:.0f}MB (한도 {MAX_XML / 2**20:.0f}MB)")
     try: return etree.fromstring(data, PARSER)
     except etree.XMLSyntaxError as e: sys.exit(f"{name}을 XML로 읽을 수 없습니다: {e}")
 
