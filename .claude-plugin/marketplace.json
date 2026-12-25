@@ -1,0 +1,14 @@
+{
+  "name": "sapsalian",
+  "description": "Skills that translate whole PDF and EPUB documents.",
+  "owner": {
+    "name": "sapsalian"
+  },
+  "plugins": [
+    {
+      "name": "document-translation-skills",
+      "source": "./",
+      "description": "Translate PDFs and EPUBs into a selected language, with layout-aware reconstruction and structural checks."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "document-translation-skills",
+  "displayName": "Document Translator",
+  "version": "0.1.1",
+  "description": "Translate PDFs and EPUBs into a selected language, with layout-aware reconstruction and structural checks.",
+  "author": {
+    "name": "sapsalian",
+    "url": "https://github.com/sapsalian"
+  },
+  "homepage": "https://github.com/sapsalian/document-translation-skills",
+  "repository": "https://github.com/sapsalian/document-translation-skills",
+  "license": "MIT",
+  "keywords": [
+    "translation",
+    "pdf",
+    "epub",
+    "localization",
+    "documents"
+  ]
+}

@@ -6,6 +6,14 @@ PDF나 EPUB 전체를 원하는 언어로 번역해, 쪽 구성·단·표·그�
 
 [English](README.md) · [시험 결과](tests/RESULTS.md) · [문제 제보](https://github.com/sapsalian/document-translation-skills/issues)
 
+![PDF 속 그래프의 번역 전과 후: 축과 범례 글자가 한국어로 바뀜](docs/figure-labels.ko.png)
+
+```bash
+npx skills add sapsalian/document-translation-skills
+```
+
+터미널을 쓰지 않는다면 [설치](#설치)에서 Claude·ChatGPT 앱에 올리는 방법을 보세요.
+
 ![원본과 번역본 비교](docs/comparison.gif)
 
 [PDF 비교](docs/pdf-comparison.png) · [EPUB 비교](docs/epub-comparison.png)
@@ -35,13 +43,19 @@ PDF나 EPUB 전체를 원하는 언어로 번역해, 쪽 구성·단·표·그�
 
 ## 설치
 
-[`dist/`](dist)(또는 최신 릴리스)에서 내려받습니다.
+**터미널에서 한 번에:** `npx skills add sapsalian/document-translation-skills`를 실행하고 쓰는 에이전트를 고르면 두 스킬이 모두 설치됩니다.
 
-**Claude (웹·데스크톱 앱):** `pdf-translate.skill`, `epub-translate.skill`을 Claude 앱에서 스킬을 관리하는 곳에 올립니다. 코드 실행이 켜져 있어야 합니다.
+**Claude (웹·데스크톱 앱):** [`dist/`](dist)(또는 최신 릴리스)에서 `pdf-translate.skill`, `epub-translate.skill`을 내려받아 Claude 앱에서 스킬을 관리하는 곳에 올립니다. 코드 실행이 켜져 있어야 합니다.
 
-**Claude Code:** `skills/pdf-translate`, `skills/epub-translate` 폴더를 `~/.claude/skills/`(모든 프로젝트) 또는 `.claude/skills/`(한 프로젝트)에 넣습니다.
+**Claude Code 플러그인** (2.1.275 이상):
 
-**ChatGPT:** 스킬 화면에서 `pdf-translate.zip`, `epub-translate.zip`을 가져옵니다.
+```text
+/plugin install document-translation-skills --marketplace sapsalian/document-translation-skills
+```
+
+직접 넣으려면 `skills/pdf-translate`, `skills/epub-translate` 폴더를 `~/.claude/skills/`(모든 프로젝트) 또는 `.claude/skills/`(한 프로젝트)에 넣습니다.
+
+**ChatGPT:** 스킬 화면에서 [`dist/`](dist)의 `pdf-translate.zip`, `epub-translate.zip`을 가져옵니다.
 
 **Codex 등:** `scripts/`, `assets/`를 포함한 스킬 폴더를 그 프로그램이 지원하는 스킬 위치에 넣습니다. [platforms/](platforms) 참고.
 

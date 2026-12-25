@@ -10,6 +10,14 @@ Agent Skills that translate a whole PDF or EPUB into the language you choose and
 
 [한국어](README.ko.md) · [Test results](tests/RESULTS.md) · [Report a problem](https://github.com/sapsalian/document-translation-skills/issues)
 
+![A chart in a PDF before and after translation: the axis and legend labels are now Korean](docs/figure-labels.png)
+
+```bash
+npx skills add sapsalian/document-translation-skills
+```
+
+No terminal? See [Install](#install) for the Claude and ChatGPT apps.
+
 ![Original and translated pages side by side](docs/comparison.gif)
 
 [PDF comparison](docs/pdf-comparison.png) · [EPUB comparison](docs/epub-comparison.png)
@@ -39,13 +47,19 @@ Both support any target language. Per-language settings (fonts, size, line spaci
 
 ## Install
 
-Download from [`dist/`](dist) (or the latest release).
+**Any agent, from a terminal:** `npx skills add sapsalian/document-translation-skills` installs both skills for the agent you pick.
 
-**Claude (claude.ai, desktop):** upload `pdf-translate.skill` / `epub-translate.skill` where your Claude app manages skills. Code execution must be enabled.
+**Claude (claude.ai, desktop):** download from [`dist/`](dist) (or the latest release) and upload `pdf-translate.skill` / `epub-translate.skill` where your Claude app manages skills. Code execution must be enabled.
 
-**Claude Code:** copy `skills/pdf-translate` and `skills/epub-translate` to `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+**Claude Code, as a plugin** (2.1.275 or later):
 
-**ChatGPT:** import `pdf-translate.zip` / `epub-translate.zip` in the Skills interface where available.
+```text
+/plugin install document-translation-skills --marketplace sapsalian/document-translation-skills
+```
+
+Or copy `skills/pdf-translate` and `skills/epub-translate` to `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+
+**ChatGPT:** import `pdf-translate.zip` / `epub-translate.zip` from [`dist/`](dist) in the Skills interface where available.
 
 **Codex and other Agent Skills hosts:** put the skill folders, with `scripts/` and `assets/`, in a skill location your host supports. See [platforms/](platforms).
 
@@ -101,6 +115,7 @@ Beyond the bundled cases, the skills were used on longer papers (22-page DeepSee
 ## Repository layout
 
 ```text
+.claude-plugin/           Claude plugin and marketplace manifests, icon
 skills/pdf-translate/     SKILL.md, references/, scripts/, assets/katex/, agents/openai.yaml
 skills/epub-translate/    SKILL.md, references/, scripts/, agents/openai.yaml
 platforms/                notes for Claude and OpenAI hosts, OpenAI plugin manifest
